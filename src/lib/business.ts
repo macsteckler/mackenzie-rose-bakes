@@ -13,6 +13,7 @@ import {
   SOCIAL_LINKS,
   sitePath,
 } from "@/lib/site";
+import { BLOG_POSTS } from "@/lib/blog";
 
 export const BAKERY_ID = `${SITE_URL}/#bakery` as const;
 export const FOUNDER_ID = `${SITE_URL}/#founder` as const;
@@ -215,7 +216,7 @@ export function llmsTxt(): string {
     "",
     "## Guides",
     "",
-    `- [Custom birthday cakes in NYC: how to order](${sitePath("/blog/custom-birthday-cakes-nyc")})`,
+    ...BLOG_POSTS.map((post) => `- [${post.title}](${sitePath(`/blog/${post.slug}`)}): ${post.description}`),
     "",
   ];
   return lines.join("\n");

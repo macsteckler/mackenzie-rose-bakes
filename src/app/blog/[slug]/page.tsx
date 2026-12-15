@@ -69,6 +69,7 @@ export default async function BlogPostPage({
     .filter((p) => post.photoMatch.test(`${p.altText ?? ""} ${p.caption ?? ""}`))
     .slice(0, MAX_PHOTOS);
   const url = sitePath(`/blog/${post.slug}`);
+  const otherPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug);
 
   const jsonLd = [
     {
@@ -215,6 +216,35 @@ export default async function BlogPostPage({
             </div>
           </div>
         </section>
+
+        {/* More guides — the only internal links to these pages (they're kept out of the nav). */}
+        {otherPosts.length > 0 && (
+          <section className="bg-rose-50 py-12 md:py-14">
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h2
+                className="text-2xl font-bold text-rose-950 mb-5"
+                style={{ fontFamily: "var(--font-playfair)" }}
+              >
+                More Guides
+              </h2>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {otherPosts.map((other) => (
+                  <li key={other.slug}>
+                    <Link
+                      href={`/blog/${other.slug}`}
+                      className="block h-full bg-white rounded-2xl p-5 border border-rose-100 hover:border-rose-300 hover:shadow-md transition-all duration-200"
+                    >
+                      <span className="block font-bold text-rose-900 mb-1" style={{ fontFamily: "var(--font-playfair)" }}>
+                        {other.title}
+                      </span>
+                      <span className="block text-stone-500 text-sm leading-snug">{other.description}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         {/* CTA */}
         <section className="py-14 bg-white text-center border-t border-rose-50">
