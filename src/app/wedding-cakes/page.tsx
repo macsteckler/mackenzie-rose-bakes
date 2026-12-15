@@ -57,7 +57,8 @@ const content: ServiceLandingContent = {
     { q: "How much does a wedding cake cost?", a: "Wedding cakes start at $300. Final pricing depends on size, number of tiers, design detail, and flavors — we'll send a quote after you submit your request." },
     { q: "How do I reserve my date?", a: "A 50% non-refundable deposit secures your date, and the remaining balance is due one week before your wedding." },
   ],
-  photoMatch: /wedding|married|bridal|tiered|two-tier|ivory/i,
+  photoMatch: /wedding|married|bridal|tiered|two-tier|two tier|ivory/i,
+  photoExclude: /birthday/i,
   galleryHeading: "Wedding & Tiered Cakes From Our Kitchen",
 };
 

@@ -61,7 +61,7 @@ export const OFFERINGS = [
     priceLabel: "custom quote",
     leadTime: "2–3 weeks' notice recommended",
     description:
-      "Employee birthday cakes, office celebrations, client gifts, and bulk orders delivered to offices across NYC.",
+      "Scheduled and recurring office cake delivery: employee birthday cakes, office celebrations, client gifts, and bulk orders delivered to office buildings across NYC, with bulk discounts.",
   },
   {
     name: "Cupcakes",

@@ -27,15 +27,22 @@ export type ServiceLandingContent = {
   faqs: { q: string; a: string }[];
   /** Photos whose description matches are shown first in the gallery. */
   photoMatch: RegExp;
+  /** Photos whose description matches are never shown (e.g. birthday cakes on the wedding page). */
+  photoExclude?: RegExp;
   galleryHeading: string;
 };
 
 const GALLERY_SIZE = 6;
 
-function pickPhotos(photos: PortfolioPhoto[], match: RegExp): PortfolioPhoto[] {
+/** Enough on-topic photos to fill a gallery without padding it with unrelated ones. */
+const MIN_MATCHING = 3;
+
+function pickPhotos(photos: PortfolioPhoto[], match: RegExp, exclude?: RegExp): PortfolioPhoto[] {
   const text = (p: PortfolioPhoto) => `${p.altText ?? ""} ${p.caption ?? ""}`;
-  const matching = photos.filter((p) => match.test(text(p)));
-  const rest = photos.filter((p) => !match.test(text(p)));
+  const eligible = exclude ? photos.filter((p) => !exclude.test(text(p))) : photos;
+  const matching = eligible.filter((p) => match.test(text(p)));
+  if (matching.length >= MIN_MATCHING) return matching.slice(0, GALLERY_SIZE);
+  const rest = eligible.filter((p) => !match.test(text(p)));
   return [...matching, ...rest].slice(0, GALLERY_SIZE);
 }
 
@@ -95,7 +102,7 @@ export default function ServiceLanding({
   content: ServiceLandingContent;
   photos: PortfolioPhoto[];
 }) {
-  const gallery = pickPhotos(photos, content.photoMatch);
+  const gallery = pickPhotos(photos, content.photoMatch, content.photoExclude);
   const orderHref = content.orderService
     ? `/order?service=${encodeURIComponent(content.orderService)}`
     : "/order";
