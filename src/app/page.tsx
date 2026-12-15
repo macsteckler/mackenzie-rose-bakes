@@ -4,7 +4,7 @@ import { getPublishedPortfolioPhotos } from "@/lib/supabase/public";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import Sprinkles from "@/components/Sprinkles";
 import HomeFeaturedCarousel from "@/components/HomeFeaturedCarousel";
-import { DELIVERY_BOROUGHS, SITE_NAME, SITE_URL, SOCIAL_LINKS, pageMetadata } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 
 const homeTitle = "Mackenzie Rose Bakes | Custom Cakes & Sweets NYC";
 const homeDescription =
@@ -51,64 +51,6 @@ const staticReviews = [
 // Accent colors cycled across Google reviews (no accent data in Places API response)
 const accentCycle = ["bg-rose-400", "bg-amber-400", "bg-pink-400", "bg-purple-400", "bg-sky-400"];
 
-function buildBakeryJsonLd(googleReviews: Awaited<ReturnType<typeof getGoogleReviews>>) {
-  const placeId = process.env.GOOGLE_PLACE_ID;
-  const sameAsList = [
-    ...SOCIAL_LINKS.map((s) => s.url),
-    ...(placeId ? [`https://www.google.com/maps/place/?q=place_id:${placeId}`] : []),
-  ];
-
-  const businessPhone = process.env.BUSINESS_PHONE;
-  const showAggregate =
-    googleReviews && googleReviews.total > 0;
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "Bakery",
-    "@id": `${SITE_URL}/#bakery`,
-    name: SITE_NAME,
-    description:
-      "Custom cakes, cupcakes, and baked goods handcrafted in New York City.",
-    image: `${SITE_URL}/opengraph-image`,
-    logo: `${SITE_URL}/mackenzielogobackground.jpg`,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "New York",
-      postalCode: "10022",
-      addressRegion: "NY",
-      addressCountry: "US",
-    },
-    url: SITE_URL,
-    servesCuisine: "Bakery",
-    priceRange: "$$",
-    areaServed: DELIVERY_BOROUGHS.map((name) => ({
-      "@type": "AdministrativeArea",
-      name: `${name}, New York City`,
-    })),
-    ...(businessPhone ? { telephone: businessPhone } : {}),
-    ...(showAggregate
-      ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: googleReviews.rating,
-            reviewCount: googleReviews.total,
-            bestRating: 5,
-            worstRating: 1,
-          },
-        }
-      : {}),
-    sameAs: sameAsList,
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Custom cakes and baked goods",
-      itemListElement: services.map((service) => ({
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: service.title, description: service.desc },
-      })),
-    },
-  };
-}
-
 export default async function HomePage() {
   const [photos, googleReviews] = await Promise.all([
     getPublishedPortfolioPhotos(),
@@ -120,12 +62,8 @@ export default async function HomePage() {
     ? `https://search.google.com/local/writereview?placeid=${placeId}`
     : null;
 
-  const jsonLd = buildBakeryJsonLd(googleReviews);
-
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
       {/* ── HERO ── */}
       <section className="relative" style={{ backgroundColor: "#fce4ec" }}>
         {/* Sprinkles layer — clipped to section, doesn't affect wave */}

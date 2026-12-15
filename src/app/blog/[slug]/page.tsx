@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BLOG_POSTS, getBlogPost } from "@/lib/blog";
+import { FOUNDER_ID } from "@/lib/business";
 import {
   SITE_NAME,
   SITE_URL,
@@ -79,7 +80,7 @@ export default async function BlogPostPage({
       mainEntityOfPage: url,
       datePublished: post.published,
       dateModified: post.updated ?? post.published,
-      author: { "@type": "Person", name: "Mackenzie", url: sitePath("/about") },
+      author: { "@id": FOUNDER_ID, "@type": "Person", name: "Mackenzie", url: sitePath("/about") },
       publisher: { "@id": `${SITE_URL}/#bakery`, name: SITE_NAME },
       image: photos.length > 0 ? photos.map((p) => p.url) : `${SITE_URL}/opengraph-image`,
     },

@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { GA_MEASUREMENT_ID, SITE_NAME, SITE_URL } from "@/lib/site";
+import { businessJsonLd } from "@/lib/business";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -81,15 +82,6 @@ export const metadata: Metadata = {
 // preview deployments don't pollute analytics.
 const loadAnalytics = process.env.VERCEL_ENV === "production";
 
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": `${SITE_URL}/#website`,
-  name: SITE_NAME,
-  url: SITE_URL,
-  publisher: { "@id": `${SITE_URL}/#bakery` },
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -100,7 +92,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd()) }}
         />
         <Navbar />
         <main className="flex-1">{children}</main>
